@@ -1,0 +1,45 @@
+﻿@model IEnumerable<BookVaultDemo.Models.Book>
+
+@{
+    ViewData["Title"] = "BookVault Library";
+}
+
+<h1>BookVault Library 📚</h1>
+
+<p class="text-muted">
+    This page displays all books in the library catalogue.
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Published Date</th>
+            <th>Availability</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.Genre.Name</td>
+                <td>@book.PublishedDate.ToShortDateString()</td>
+                <td>
+                    @if (book.IsAvailable)
+                    {
+                        <span class="badge bg-success">Available</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Unavailable</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
